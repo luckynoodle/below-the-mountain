@@ -26,3 +26,67 @@ html, body {
   text-align: center;
   font-size: 12px;
 }
+
+/* ============ TOUCH CONTROLS (phones and iPads) ============ */
+body.touch { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: none; }
+body.touch #help { display: none; }
+body.touch #wrap { height: 100%; }
+.tc { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
+.tc-left, .tc-right { position: absolute; bottom: max(16px, env(safe-area-inset-bottom)); pointer-events: none; }
+.tc-left { left: max(16px, env(safe-area-inset-left)); }
+.tc-right { right: max(16px, env(safe-area-inset-right)); width: 190px; height: 170px; }
+.tc-dpad, .tc-btn { pointer-events: auto; touch-action: none; -webkit-tap-highlight-color: transparent; }
+
+.tc-dpad {
+  position: relative; width: 150px; height: 150px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.10) 0 30%, rgba(255,255,255,0.05) 31%);
+  border: 2px solid rgba(255,255,255,0.25);
+}
+.tc-dpad span {
+  position: absolute; color: rgba(255,255,255,0.55); font-size: 26px; line-height: 1;
+  width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 10px;
+}
+.tc-dpad span.on { color: #ffe14d; background: rgba(255,225,77,0.18); }
+.tc-dpad .up    { left: 55px; top: 6px; }
+.tc-dpad .down  { left: 55px; bottom: 6px; }
+.tc-dpad .left  { top: 55px; left: 6px; }
+.tc-dpad .right { top: 55px; right: 6px; }
+
+.tc-btn {
+  position: absolute; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: #fff; border: 2px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.08);
+}
+.tc-btn b { font-size: 26px; line-height: 1; }
+.tc-btn small { font-size: 10px; opacity: 0.7; margin-top: 2px; white-space: nowrap; }
+.tc-btn.on { background: rgba(255,225,77,0.35); border-color: #ffe14d; }
+.tc-btn.z { width: 84px; height: 84px; right: 0; bottom: 40px; border-color: rgba(255,225,77,0.6); }
+.tc-btn.x { width: 70px; height: 70px; right: 96px; bottom: 0; }
+.tc-btn.c { width: 54px; height: 54px; right: 112px; bottom: 100px; }
+
+/* PORTRAIT (phone held upright): the game on top, the buttons underneath */
+@media (orientation: portrait) {
+  body.touch #wrap { height: auto; padding-top: max(8px, env(safe-area-inset-top)); }
+  body.touch #game { width: 100%; height: auto; }
+}
+/* LANDSCAPE: the game fills the middle, buttons sit on the sides (see-through over the game on small screens) */
+@media (orientation: landscape) {
+  body.touch .tc-dpad, body.touch .tc-btn { opacity: 0.85; }
+}
+
+/* the bar for typing SECRET CODES */
+.tc-codebar {
+  position: fixed; left: 0; right: 0; top: max(8px, env(safe-area-inset-top)); z-index: 10;
+  display: none; justify-content: center; gap: 8px; padding: 6px;
+}
+.tc-codebar.show { display: flex; }
+.tc-codebar button {
+  font: bold 16px Menlo, Monaco, monospace; color: #fff; background: #222; border: 2px solid #5aff8a;
+  border-radius: 8px; padding: 10px 14px;
+}
+.tc-codebar button.ok { background: #1a4a2a; }
+.tc-hidden { position: absolute; opacity: 0; width: 1px; height: 1px; left: 50%; top: 0; font-size: 16px; }
+/* small phones held sideways: make the buttons a bit smaller so they cover less of the game */
+@media (orientation: landscape) and (max-height: 500px) {
+  .tc-left { transform: scale(0.8); transform-origin: bottom left; }
+  .tc-right { transform: scale(0.8); transform-origin: bottom right; }
+}

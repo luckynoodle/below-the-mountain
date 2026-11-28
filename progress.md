@@ -8,11 +8,10 @@ Claude adds to this file every time the game changes.
 ## 28 Nov 2026
 
 ### Added
+- **Phone and iPad controls.** On a touch screen, on-screen buttons appear: a round D-pad (slide your thumb, diagonals work), **Z** (talk/OK), **X** (back, hold to run) and **C** (menu). Held upright, the game sits on top with the buttons underneath. Held sideways, the buttons sit on each side. Secret code keypads get a bar with **TYPE** (opens the phone keyboard), **⌫**, **ENTER** and **LEAVE**. The code is in `js/touch.js`, with styles in `css/style.css`.
+- **Online on GitHub Pages:** https://luckynoodle.github.io/below-the-mountain/
 - **The Long Staircase.** There are now stairs in the top-left corner of Klucky's secret stage room (go down the hatch under the power core). They lead up a tall stairway lit by lanterns to a huge **locked door** with a tower and padlock carved on it. *Not decided yet:* where the door goes and what unlocks it.
 - New tile `^` for stairs, in `tiles.js`.
-
-### Planned
-- Put the game on **GitHub Pages** so it can be played from a web link.
 
 ## 27 Nov 2026
 
