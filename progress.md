@@ -5,6 +5,18 @@ Claude adds to this file every time the game changes.
 
 ---
 
+## 28 Nov 2026 (evening)
+
+### Added
+- **The Coffin Room.** It's at the top of the Long Staircase (in Klucky's secret stage room), replacing the old locked door. It has a tall coffin wrapped in chains with a golden padlock, which stays locked on the normal route.
+- **The Split Room.** Take the ladder on the right of the coffin room. The left half is WET (puddles and pools) and the right half is HOT (lava). There's a new wet floor tile `u` in `tiles.js`.
+- **Villain route: the Jester leaves.** On the villain route, the Jester stops on the line in the middle of the split room, says he has to "go and do something important" and leaves the party. Flag: `jesterLeft`.
+- **Villain route final boss: Wingding Jester.** Once he has gone, the coffin is open with a broken lock. Climb into its keyhole to go **Inside the Lock**, and in the middle is a **giant lock** with the Jester inside.
+  - Boss stats: 850 HP, ATK 10.
+  - **He DODGES every 2nd attack** (`dodgeEvery: 2` in `enemies.js`).
+  - ACTs: Remember (Annet), Joke (Le Spam), Brother (Kaard).
+  - Beat him or spare him and he rejoins the party: "VILLAIN ROUTE - THE END... for now?" Flag: `jesterBossDone`.
+
 ## 28 Nov 2026
 
 ### Added
@@ -62,7 +74,7 @@ Claude adds to this file every time the game changes.
 ---
 
 ## Ideas not built yet
-- The final boss at the top of the tower, behind the locked door on the Long Staircase.
+- The normal-route final boss in the tower. What opens the coffin on the normal route?
 - Harrison's guide to making his own stuff.
 - A Noodle family reunion scene.
 - More soul colours (for example a green soul that can only jump).

@@ -2250,6 +2250,165 @@ const MAPS = {
   },
   // ----------------------------------------------------------
   // ANNET'S MOTHER: a cosy little room at the end of the Pipe Maze.
+  // THE COFFIN ROOM: at the top of the Long Staircase. A coffin with a LOCK... and a ladder on the right.
+  coffinroom: {
+    name: 'The Coffin Room',
+    theme: 'castle',
+    indoor: true,
+    darkness: 0.65,
+    tiles: [
+      '###############',
+      '###############',
+      '#sssssssssssss#',
+      '#sLsssssssssLs#',
+      '#sssssssssssss#',
+      '#ssssscccsssss#',
+      '#ssssscccsssss#',
+      '#ssssscccsssss#',
+      '#ssssscccsssss#',
+      '#ssssscccsssss#',
+      '######sss######',
+    ],
+    exits: [
+      { x: 6, y: 10, w: 3, h: 1, to: 'longstairs', toX: 5, toY: 3, dir: 'down' },
+    ],
+    objects: [
+      // the COFFIN. Locked... until the Jester goes off on the villain route.
+      { type: 'npc', sprite: 'coffin', x: 7, y: 3, hideIf: 'jesterLeft', talk: [
+        'A tall, dusty coffin, wrapped in heavy chains. A big golden PADLOCK holds it shut.',
+        '...',
+        '*click.* *click.* Something inside is... ticking. Like a lock that is turning by itself.',
+        ['Annet', 'Darlings, I do NOT like this room.'],
+        ['Le Spam', 'Partner, coffins are for VAMPIRES. Or very sleepy people. Let us not find out which.'],
+        ['Wingding Jester', '...Hee hee. A lock inside a coffin. Inside a mountain. It\'s locks all the way down.'],
+      ]},
+      { type: 'npc', sprite: 'coffinopen', x: 7, y: 3, showIf: 'jesterLeft', hideIf: 'jesterBossDone',
+        states: [{ talk: [
+          'The coffin is wide open. The padlock lies broken on the floor, snapped clean in half.',
+          'Inside, there is no bottom. Just a red, glowing KEYHOLE... going down, down, down.',
+          ['Annet', '...He went in there. I know it.'],
+          ['Le Spam', 'Then so do we, partner. Nobody leaves the show without saying goodbye.'],
+          'You climb into the keyhole...',
+        ], goTo: { to: 'insidelock', toX: 9, toY: 11, dir: 'up' } }] },
+      { type: 'npc', sprite: 'coffinopen', x: 7, y: 3, showIf: 'jesterBossDone', talk: ['The empty coffin. The red glow inside has gone out. It\'s just a box now.'] },
+      // the LADDER on the right goes down to the split room
+      { type: 'npc', sprite: 'ropeladder', x: 13, y: 6, setsFlag: 'climbSplit', talk: ['On the right wall there\'s a ladder going down. You can feel cold air AND hot air coming up it...'],
+        teleport: { ifFlag: 'climbSplit', to: 'splitroom', toX: 10, toY: 3, dir: 'down', color: '#000' } },
+    ],
+    triggers: [
+      { x: 6, y: 8, w: 3, h: 1, flag: 'coffinroomSeen', lines: [
+        'At the top of the stairs is a cold, quiet room. In the middle stands a COFFIN.',
+        ['Wingding Jester', 'Ooh. Spooky. Somebody\'s been reading the scary part of the code.'],
+      ]},
+    ],
+    tileText: {},
+  },
+  // ----------------------------------------------------------
+  // THE SPLIT ROOM: down the ladder in the coffin room. One half is WET, one half is HOT.
+  // On the VILLAIN ROUTE this is where Wingding Jester leaves the party...
+  splitroom: {
+    name: 'The Split Room',
+    theme: 'castle',
+    indoor: true,
+    darkness: 0.35,
+    tiles: [
+      '####################',
+      '####################',
+      '#uuuuuuuussbbbbbbbb#',
+      '#u~~uuuuussbbbbvvbb#',
+      '#u~~~uuuussbbbvvvbb#',
+      '#uu~~uuuussbbbbvvbb#',
+      '#uuuuuu~ussbvbbbbbb#',
+      '#uuuuu~~ussbvvbbbbb#',
+      '#u~uuuuuussbbbbbbvb#',
+      '#u~~uuuuussbbbbbvvb#',
+      '#uuuuuuuussbbbbbbbb#',
+      '####################',
+    ],
+    exits: [],
+    objects: [
+      { type: 'npc', sprite: 'ropeladder', x: 10, y: 2, setsFlag: 'climbCoffin', talk: ['The ladder goes back up to the coffin room.'],
+        teleport: { ifFlag: 'climbCoffin', to: 'coffinroom', toX: 12, toY: 6, dir: 'left', color: '#000' } },
+      { type: 'sign', x: 4, y: 2, talk: ['A soggy sign: "THE WET SIDE. Mind the puddles. And the bigger puddles."'] },
+      { type: 'sign', x: 15, y: 2, talk: ['A very toasty sign: "THE HOT SIDE. Please do not lick the lava."', ['Le Spam', 'Who would lick the la-- ...Partner, put your tongue AWAY.']] },
+    ],
+    triggers: [
+      // normal route: a fun look around
+      { x: 9, y: 4, w: 2, h: 1, flag: 'splitSeen', unless: 'villain', lines: [
+        'The room is split right down the middle!',
+        'On the LEFT, everything is dripping wet. Puddles, pools, and a gentle *drip... drip...*',
+        'On the RIGHT, everything is HOT. Bubbling lava, and the air wobbles like jelly.',
+        ['Annet', 'Half rain, half sauna. How very dramatic, darlings.'],
+        ['Le Spam', 'My left wires are cold and my right wires are SIZZLING. I feel like a toaster in a bath.'],
+        ['Wingding Jester', 'Hee hee! A room that can\'t make up its mind! Just like ME!'],
+      ]},
+      // VILLAIN ROUTE: Wingding Jester leaves...
+      { x: 9, y: 4, w: 2, h: 1, flag: 'jesterLeft', if: 'villain', leaves: 'jester', lines: [
+        'The room is split right down the middle. Cold water on one side. Hot lava on the other.',
+        'Wingding Jester stops right on the line between them. He isn\'t smiling.',
+        ['Wingding Jester', '...'],
+        ['Wingding Jester', 'Hey. You. The one holding the keys.'],
+        ['Wingding Jester', 'I\'ve watched what you\'ve been doing. All those monsters that didn\'t get to go home.'],
+        ['Wingding Jester', 'Somebody has to STOP this. And I think... it has to be me.'],
+        ['Annet', 'Darling? What are you talking about?'],
+        ['Wingding Jester', 'I have to go and do something. Something IMPORTANT. Don\'t follow me.'],
+        ['Le Spam', 'Partner, wait! Where are you GOING?!'],
+        ['Wingding Jester', '...Hee hee. To the lock. Where else?'],
+        'Wingding Jester jumps over the lava and vanishes in a puff of purple smoke.',
+        '*JINGLE.* The sound of his bells fades away...',
+        '(Wingding Jester left the party.)',
+        ['Annet', '...The coffin. The lock. He went back up there. I just know it.'],
+      ]},
+    ],
+    tileText: {},
+  },
+  // ----------------------------------------------------------
+  // INSIDE THE LOCK: through the keyhole in the coffin. In the middle is a GIANT LOCK... with the Jester inside.
+  // VILLAIN ROUTE FINAL BOSS: Wingding Jester. He dodges EVERY SECOND attack!
+  insidelock: {
+    name: 'Inside the Lock',
+    theme: 'castle',
+    indoor: true,
+    darkness: 0.5,
+    tiles: [
+      '###################',
+      '###################',
+      '###kkkkkkkkkkkkk###',
+      '##kkkkkkkkkkkkkkk##',
+      '#kkkkkkkkkkkkkkkkk#',
+      '#kkkkkkkkkkkkkkkkk#',
+      '#kkkkkkkkkkkkkkkkk#',
+      '##kkkkkkkkkkkkkkk##',
+      '####kkkkkkkkkkk####',
+      '#######kkkkk#######',
+      '########kkk########',
+      '########kkk########',
+      '########kkk########',
+    ],
+    exits: [
+      { x: 8, y: 12, w: 3, h: 1, to: 'coffinroom', toX: 7, toY: 5, dir: 'down', lines: ['You climb back out of the keyhole, into the coffin room.'] },
+    ],
+    objects: [
+      { type: 'npc', sprite: 'giantlock', x: 9, y: 5, scale: 2.5, hideIf: 'jesterBossDone', battle: 'jestervillain', doneFlag: 'jesterBossDone', talk: [
+        'In the middle of the room stands a GIANT LOCK, as big as a house. Its keyhole glows red.',
+        'From inside it... the jingle of bells.',
+        ['Annet', 'JESTER! We know you\'re in there!'],
+        'The keyhole flashes. A purple shape steps out of the light.',
+        ['Wingding Jester', '...I TOLD you not to follow me.'],
+        ['Wingding Jester', 'You want to know what this place is? It\'s THE LOCK. The thing that holds this whole world together.'],
+        ['Wingding Jester', 'And YOU... you\'ve been breaking things. So I\'m going to stand right here and be the lock myself.'],
+        ['Le Spam', 'Partner, we are your FRIENDS! We came all this way!'],
+        ['Wingding Jester', 'Then show me. Show me you can still be STOPPED.'],
+        ['Wingding Jester', 'Oh, and a little tip... I\'m the Support. I\'ve watched EVERY one of your attacks.'],
+        ['Wingding Jester', 'I know exactly when to DODGE. Hee hee hee...'],
+      ]},
+      { type: 'npc', sprite: 'giantlock', x: 9, y: 5, scale: 2.5, showIf: 'jesterBossDone', talk: [
+        'The giant lock is cracked right down the middle. Its keyhole doesn\'t glow anymore.',
+        ['Wingding Jester', 'Hee hee... I liked it better as a lock. Oh well!'],
+      ]},
+    ],
+    tileText: {},
+  },
   // THE LONG STAIRCASE: the stairs in the corner of Klucky's secret stage room. They go UP... and UP...
   longstairs: {
     name: 'The Long Staircase',
@@ -2258,7 +2417,7 @@ const MAPS = {
     darkness: 0.6,
     tiles: [
       '###########',
-      '###########',
+      '####^^^####',
       '###sssss###',
       '###L^^^L###',
       '####^^^####',
@@ -2274,18 +2433,9 @@ const MAPS = {
     ],
     exits: [
       { x: 4, y: 13, w: 3, h: 1, to: 'kluckyroom', toX: 4, toY: 3, dir: 'down' },
+      { x: 4, y: 1, w: 3, h: 1, to: 'coffinroom', toX: 7, toY: 9, dir: 'up' },
     ],
-    objects: [
-      { type: 'npc', sprite: 'bigdoor', x: 5, y: 2, talk: [
-        'At the very top of the stairs is a HUGE door, as tall as three Kaards.',
-        'Carved on it is a tall, twisty TOWER... wrapped in chains, with a giant PADLOCK in the middle.',
-        'You push. It does not move even a tiny bit.',
-        ['Annet', '...The tower. Darlings, I think this is the way to the TOP of the mountain.'],
-        ['Le Spam', 'It is LOCKED, partner. I have tried my best SALES PITCH on it. Nothing.'],
-        ['Wingding Jester', 'Hee hee... this door wasn\'t in the code before. Somebody put it here for the BIG FINALE.'],
-        ['Wingding Jester', 'Psst. YOU. When it opens... bring snacks.'],
-      ]},
-    ],
+    objects: [],
     triggers: [
       { x: 4, y: 9, w: 3, h: 1, flag: 'longstairsSeen', lines: [
         'The stairs go up... and up... and UP.',

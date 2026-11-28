@@ -148,6 +148,12 @@ const Tiles = (() => {
         px(ctx, X + (ty % 2 ? 4 : 11), Y, 1, 7, '#3a3a48'); px(ctx, X + (ty % 2 ? 11 : 4), Y + 8, 1, 7, '#3a3a48');
         if (hash(tx, ty, 9) > 0.8) px(ctx, X + 6, Y + 3, 2, 1, '#5a5a6a');
         break;
+      case 'u':   // WET stone floor with puddles (the wet half of the split room)
+        px(ctx, X, Y, 16, 16, '#2a4a6a');
+        px(ctx, X, Y + 7, 16, 1, '#1e3a58'); px(ctx, X + (ty % 2 ? 4 : 11), Y, 1, 7, '#1e3a58');
+        if (hash(tx, ty, 11) > 0.5) px(ctx, X + Math.floor(hash(tx, ty, 12) * 9), Y + Math.floor(hash(tx, ty, 13) * 11), 6, 3, anim ? '#4a8ac8' : '#3a7ab8');
+        if (hash(tx, ty, 14) > 0.75) px(ctx, X + Math.floor(hash(tx, ty, 15) * 14), Y + Math.floor(hash(tx, ty, 16) * 14), 1, 1, '#a8e0ff');
+        break;
       case '^':   // STAIRS going up (lighter at the top step)
         px(ctx, X, Y, 16, 16, '#3a3a48');
         for (let i = 0; i < 4; i++) { px(ctx, X, Y + i * 4, 16, 3, ['#6a6a7a', '#5e5e6e', '#52525f', '#464654'][i]); px(ctx, X, Y + i * 4, 16, 1, '#8a8a9a'); }

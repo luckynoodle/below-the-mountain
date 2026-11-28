@@ -814,6 +814,28 @@ const Sprites = (() => {
       P(6, 11 + b, 2, 8, '#2a2a6a'); P(16, 11 + b - (f ? 2 : 0), 2, 8, '#2a2a6a');                     // long arms
       P(6, 19 + b, 2, 2, '#4a7aff'); P(16, 19 + b - (f ? 2 : 0), 2, 2, '#4a7aff');
     },
+    coffin(ctx, f) {   // a tall old coffin, wrapped in chains, with a big PADLOCK
+      const P = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); };
+      shape(ctx, [[7, 1, 10, 4, '#4a2a1a'], [5, 5, 14, 8, '#4a2a1a'], [7, 13, 10, 13, '#4a2a1a']]);
+      P(8, 2, 8, 3, '#6a3c24'); P(6, 6, 12, 6, '#6a3c24'); P(8, 13, 8, 12, '#6a3c24');
+      P(11, 4, 2, 10, '#c8a060'); P(8, 7, 8, 2, '#c8a060');                                  // a gold cross-shaped trim
+      P(5, 10, 14, 1, '#a8b0c0'); P(6, 17, 12, 1, '#a8b0c0');                                // chains
+      P(9, 15, 6, 6, f ? '#ffe680' : '#e8b02a'); P(10, 12, 4, 4, '#a8b0c0'); P(11, 13, 2, 3, '#6a3c24'); P(11, 17, 2, 2, '#4a2a1a');   // padlock
+    },
+    coffinopen(ctx, f) {   // the coffin, wide OPEN. The lock is broken. Inside... a glowing keyhole going DOWN.
+      const P = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); };
+      shape(ctx, [[7, 1, 10, 4, '#4a2a1a'], [5, 5, 14, 8, '#4a2a1a'], [7, 13, 10, 13, '#4a2a1a']]);
+      P(8, 2, 8, 3, '#0a0408'); P(6, 6, 12, 6, '#0a0408'); P(8, 13, 8, 12, '#0a0408');
+      P(10, 8, 4, 4, f ? '#ff4a5a' : '#c81a3a'); P(11, 12, 2, 7, f ? '#ff4a5a' : '#c81a3a');   // a red glowing keyhole
+      P(18, 20, 4, 3, '#e8b02a'); P(19, 18, 2, 2, '#a8b0c0'); P(2, 22, 5, 1, '#a8b0c0');     // the broken padlock + chain on the floor
+    },
+    giantlock(ctx, f) {   // a GIANT padlock with a glowing red keyhole
+      const P = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); };
+      shape(ctx, [[6, 2, 3, 12, '#8a92a8'], [15, 2, 3, 12, '#8a92a8'], [6, 1, 12, 3, '#8a92a8'], [3, 12, 18, 14, '#c8a030']]);
+      P(7, 2, 1, 11, '#c8d0e0'); P(7, 1, 10, 1, '#c8d0e0');
+      P(4, 13, 16, 2, '#ffe080'); P(4, 24, 16, 1, '#8a6a10');
+      P(10, 16, 4, 4, f ? '#ff4a5a' : '#c81a3a'); P(11, 20, 2, 4, f ? '#ff4a5a' : '#c81a3a');   // keyhole
+    },
     bigdoor(ctx, f) {   // a huge locked door with a tower and padlock carved on it
       const P = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); };
       shape(ctx, [[2, 2, 20, 24, '#4e2e18']]);

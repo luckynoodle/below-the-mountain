@@ -111,6 +111,32 @@ function drawBigEnemy(ctx, key, X, Y, s, mood, t) {
     r(18, -56 + b - arm, 10, 14, '#ffffff'); r(19, -55 + b - arm, 8, 12, '#ff4a6a');       // a playing card
     r(21, -51 + b - arm, 4, 4, '#ffffff');
   }
+  if (key === 'jestervillain') {   // VILLAIN ROUTE FINAL BOSS: Wingding Jester, standing inside the GIANT LOCK
+    const b = Math.round(Math.sin(t / 14) * 3);
+    ctx.save();
+    // the giant lock behind him
+    ctx.fillStyle = '#5a6070'; ctx.fillRect(X - 70, Y - 250, 18, 110); ctx.fillRect(X + 52, Y - 250, 18, 110); ctx.fillRect(X - 70, Y - 262, 140, 18);
+    ctx.fillStyle = '#8a92a8'; ctx.fillRect(X - 66, Y - 258, 6, 110); ctx.fillRect(X - 66, Y - 258, 130, 5);
+    ctx.fillStyle = '#7a5a10'; ctx.fillRect(X - 100, Y - 160, 200, 165);
+    ctx.fillStyle = '#c8a030'; ctx.fillRect(X - 94, Y - 154, 188, 153);
+    ctx.fillStyle = '#ffe080'; ctx.fillRect(X - 94, Y - 154, 188, 6);
+    // the glowing red keyhole he stands in
+    const glow = 0.55 + Math.sin(t / 10) * 0.2;
+    ctx.fillStyle = `rgba(255,40,70,${glow})`; ctx.beginPath(); ctx.arc(X, Y - 110, 34, 0, Math.PI * 2); ctx.fill(); ctx.fillRect(X - 22, Y - 110, 44, 112);
+    ctx.fillStyle = '#1a0408'; ctx.beginPath(); ctx.arc(X, Y - 110, 26, 0, Math.PI * 2); ctx.fill(); ctx.fillRect(X - 16, Y - 110, 32, 108);
+    // red cards spinning round him
+    for (let i = 0; i < 4; i++) {
+      const a = t / 30 + i * Math.PI / 2, cx = X + Math.cos(a) * 80, cy = Y - 90 + Math.sin(a) * 26;
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(cx - 7, cy - 10, 14, 20); ctx.fillStyle = '#c81a3a'; ctx.fillRect(cx - 5, cy - 8, 10, 16);
+    }
+    // the Jester himself, big
+    ctx.imageSmoothingEnabled = false;
+    ctx.translate(X, Y); ctx.scale(4.2, 4.2);
+    Sprites.drawHero(ctx, 'jester', 0, 0, 'down', 0, b / 4);
+    // glowing red eyes when he's angry
+    if (mood === 'evil' || Math.floor(t / 40) % 3 === 0) { ctx.fillStyle = '#ff2a4a'; ctx.fillRect(-4, -20, 2, 2); ctx.fillRect(2, -20, 2, 2); }
+    ctx.restore();
+  }
   if (key === 'fharaduo') {   // FHARA (human mechanic) and WINGDING KAARLA (Kaard's stylish twin sister), side by side
     s *= 0.4;
     const b = Math.round(Math.sin(t / 12) * 1.5), b2 = Math.round(Math.sin(t / 12 + 2) * 1.5), arm = Math.round(Math.sin(t / 8) * 3);
@@ -822,6 +848,7 @@ class Battle {
     this.onEnd = onEnd;
     this.e = ENEMIES[enemyKey];
     this.ehp = this.e.hp;
+    this.hitCount = 0; this.dodgeFx = 0;
     this.mercy = 0;
     this.turn = 0;
     this.t = 0;
@@ -857,6 +884,7 @@ class Battle {
   update() {
     this.t++; this.st++;
     if (this.enemyShake > 0) this.enemyShake--;
+    if (this.dodgeFx > 0) this.dodgeFx--;
     this.floaters.forEach(f => f.t++);
     this.floaters = this.floaters.filter(f => f.t < 60);
     const fn = this['u_' + this.state];
@@ -986,7 +1014,12 @@ class Battle {
         const f = this.fighters[this.fi];
         const atk = heroAttack(f.k);
         const dmg = acc <= 0.05 ? 0 : Math.max(1, Math.round(atk * 3 * (0.4 + acc) - this.e.defense));
-        if (dmg) {
+        if (dmg && this.e.dodgeEvery && ++this.hitCount % this.e.dodgeEvery === 0) {   // he DODGES this one!
+          this.dodgeFx = 36;
+          Sound.tone(900, 0.12, 'triangle', 0.05, 0, 1400);
+          this.float('DODGED!', this.enemyX, 150, '#b98cff');
+          if (this.e.dodgeLines) this.messages.push({ who: this.e.name, text: this.e.dodgeLines[Math.floor(Math.random() * this.e.dodgeLines.length)] });
+        } else if (dmg) {
           this.ehp -= dmg; this.enemyShake = 20;
           Sound.tone(220, 0.15, 'square', 0.08, 0, 80);
           this.float(String(dmg), this.enemyX, 150, HEROES[f.k].textColor);
@@ -1391,7 +1424,7 @@ class Battle {
     const sh = this.enemyShake ? (Math.random() * 6 - 3) : 0;
     ctx.globalAlpha = 1 - (this.enemyFade || 0);
     if (this.e.titan === 'klucky') drawKlucky(ctx, this.t, sh, this.enemyShake > 10, this.enemyMood, this.enemyX, 262);
-    else if (!this.e.titan) drawBigEnemy(ctx, this.e.sprite, this.enemyX + sh, 250, 3.2, this.enemyMood, this.t);
+    else if (!this.e.titan) drawBigEnemy(ctx, this.e.sprite, this.enemyX + sh + (this.dodgeFx ? Math.sin(this.dodgeFx / 36 * Math.PI) * 70 : 0), 250, 3.2, this.enemyMood, this.t);
     if (this.alliesHere) {   // the friends who came to help stand on each side
       const d = this.e.dive || {}, i = this.state === 'dive' ? this.msg.i : -1;
       // the HEROES jump into the mouth (the sisters stay and watch)

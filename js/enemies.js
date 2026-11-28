@@ -594,6 +594,55 @@ const ENEMIES = {
     ]},
   },
 
+  // ---- WINGDING JESTER: the VILLAIN ROUTE FINAL BOSS. He waits inside the GIANT LOCK. ----
+  // He DODGES every 2nd attack (dodgeEvery: 2)!
+  jestervillain: {
+    gold: 0,
+    name: 'Wingding Jester',
+    sprite: 'jestervillain',
+    hp: 850,
+    attack: 10,
+    defense: 5,
+    dodgeEvery: 2,
+    intro: 'Wingding Jester blocks the way! The giant lock glows red behind him. "Hee hee... SHOWTIME."',
+    flavor: ['Wingding Jester is watching your every move.', 'The giant lock ticks. *click... click...*', 'Wingding Jester\'s bells jingle. It doesn\'t sound funny anymore.', 'Wingding Jester knows EXACTLY what you\'re going to do next.', 'The red keyhole glows brighter.'],
+    hurtLines: ['Ow! ...Okay, THAT one I didn\'t see coming.', 'Hee... hee... not bad...', 'You hit like a FINAL BOSS hits!'],
+    dodgeLines: ['Too slow! I saw that one in the CODE!', 'Nope! Hee hee!', 'Every SECOND one, remember? I\'m the SUPPORT. I watch.', 'Whoosh! Missed me!'],
+    acts: [
+      { name: 'Check', text: 'WINGDING JESTER - ATK 10 DEF 5. Your old friend. He dodges every SECOND attack!' },
+      { name: 'Remember', by: 'annet', mercy: 20, text: ['Annet reminds the Jester of the very first day you all fell down the mountain.', ['Wingding Jester', '...The leaves. The crunchy leaves. ...Stop it.']] },
+      { name: 'Joke', by: 'lespam', mercy: 20, text: ['Le Spam tells the Jester his WORST joke. It is about soup.', ['Wingding Jester', '...pfff. No. NO. I am NOT laughing.']] },
+      { name: 'Brother', by: 'kaard', mercy: 34, text: ['Wingding Kaard steps forward. "Little brother. Mother would want thee to come HOME."', ['Wingding Jester', '...Kaard. Don\'t. Don\'t make me cry in front of the final boss music.']] },
+    ],
+    turns: [
+      { say: ['Let\'s play a game! Find the RIGHT card!'], pattern: 'deals', time: 280 },
+      { say: ['BLUE SOUL! Old Ironshell taught me this one!'], pattern: 'blueblock', blue: true, time: 400 },
+      { say: ['Hee hee hee! CHAOS!'], pattern: 'chaos', time: 300, mood: 'evil' },
+      { say: ['The lock is closing... can you keep up?'], pattern: 'barrage', time: 300 },
+      { say: ['Every trick I know. ALL AT ONCE!'], pattern: 'combo', time: 340, mood: 'evil' },
+    ],
+    reward_defeated: { flag: 'jesterBossDone', joins: 'jester', lines: [
+      'Wingding Jester drops to one knee. Behind him, the giant lock CRACKS right down the middle.',
+      ['Wingding Jester', '...Hee... hee. You stopped me. You actually stopped me.'],
+      ['Wingding Jester', 'That\'s all I wanted to know. That you CAN still be stopped. That it\'s not too late.'],
+      ['Annet', 'Darling, you absolute DRAMA QUEEN. Come here.'],
+      'Annet and Le Spam pull the Jester into a big, clanky hug.',
+      ['Le Spam', 'Never leave the show again, partner\'s friend. NEVER.'],
+      ['Wingding Jester', '...Okay. Okay. But no more breaking things. Deal?'],
+      '(Wingding Jester rejoined the party!)',
+      '* VILLAIN ROUTE - THE END... for now? *',
+    ]},
+    reward_spared: { flag: 'jesterBossDone', joins: 'jester', lines: [
+      'Wingding Jester lowers his arms. The red light in the keyhole flickers... and goes out.',
+      ['Wingding Jester', '...You didn\'t even try to beat me. You just... talked.'],
+      ['Wingding Jester', 'Hee hee. Maybe you\'re not so bad after all. Maybe NONE of us are.'],
+      'The giant lock clicks... and cracks open like an egg.',
+      ['Annet', 'Welcome back, darling.'],
+      '(Wingding Jester rejoined the party!)',
+      '* VILLAIN ROUTE - THE END... for now? *',
+    ]},
+  },
+
   // ---- FHARA & WINGDING KAARLA: a human mechanic and Kaard's twin sister, in Klucky's workshop. ----
   // Only SPAM EMAIL NEW 2.0 fights! The others WATCH.
   fharaduo: {

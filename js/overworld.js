@@ -71,6 +71,7 @@ class Overworld {
         this.loadObjects();   // a reward can make new people appear
         if (reward.item) this.game.items.push(reward.item);
         if (reward.armor) { this.game.armor = this.game.armor || {}; this.game.armor[ARMOR[reward.armor].for] = reward.armor; }
+        if (reward.joins && !this.game.party.includes(reward.joins)) { this.game.party.push(reward.joins); this.game.hp[reward.joins] = HEROES[reward.joins].hp; }
         this.pendingEvent = { lines: reward.lines.concat(goldLine) };
       } else if (gold) this.pendingEvent = { lines: goldLine };
       if (how === 'defeated' && ENEMIES[enemy].startsRoute && !this.game.flags.villain) {
@@ -100,6 +101,11 @@ class Overworld {
           this.dialogue = null;
           if (tr.battle) this.startBattle(tr.battle, tr.flag);
           else { this.game.flags[tr.flag] = true; this.loadObjects(); }   // things can appear!
+          if (tr.leaves) {   // a friend LEAVES the party (like the Jester on the villain route)
+            this.game.party = this.game.party.filter(k => k !== tr.leaves);
+            if (!this.game.party.length) this.game.party = ['annet'];
+            Sound.tone(300, 0.8, 'triangle', 0.05, 0, 120);
+          }
           if (tr.flash) { this.whiteFlash = 80; Sound.tone(200, 1, 'sawtooth', 0.05, 0, 1600); }
         });
         return;
@@ -365,7 +371,7 @@ class Overworld {
     if (Input.hit('cancel') || Input.hit('menu')) { this.menu = null; Sound.back(); }
   }
 
-  menuKeys() { return PARTY_KEYS.concat(this.game.party.filter(k => !PARTY_KEYS.includes(k))); }
+  menuKeys() { const p = this.game.party; return PARTY_KEYS.filter(k => p.includes(k)).concat(p.filter(k => !PARTY_KEYS.includes(k))); }
 
   drawMenu(ctx) {
     drawBox(ctx, 20, 16, SCREEN_W - 40, 270);
