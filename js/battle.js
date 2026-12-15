@@ -111,6 +111,57 @@ function drawBigEnemy(ctx, key, X, Y, s, mood, t) {
     r(18, -56 + b - arm, 10, 14, '#ffffff'); r(19, -55 + b - arm, 8, 12, '#ff4a6a');       // a playing card
     r(21, -51 + b - arm, 4, 4, '#ffffff');
   }
+  if (key === 'omnio') {   // OMNIO, GOD OF EVERYTHING: a robe of light, a face full of stars, a halo with planets
+    s *= 0.44;
+    const b = Math.round(Math.sin(t / 20) * 3), hb = Math.round(Math.sin(t / 14) * 4);
+    const L = '#f4f0ff', Ld = '#c8c0f0', G = '#ffd23f', Gd = '#c89a20', SKY = '#1a1448';
+    const P = (x, y) => [X + x * s, Y + y * s];
+    ctx.save();
+    // golden light rays slowly turning behind them
+    ctx.globalAlpha = 0.18;
+    for (let i = 0; i < 8; i++) {
+      const a = t / 120 + i * Math.PI / 4, [cx, cy] = P(0, -80 + b);
+      ctx.fillStyle = i % 2 ? '#ffe680' : '#fff8d8';
+      ctx.beginPath(); ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + Math.cos(a - 0.12) * 120 * s, cy + Math.sin(a - 0.12) * 120 * s);
+      ctx.lineTo(cx + Math.cos(a + 0.12) * 120 * s, cy + Math.sin(a + 0.12) * 120 * s); ctx.fill();
+    }
+    ctx.restore();
+    // a cloud to float on
+    const puffs = [[-30, -14, 14], [-12, -10, 16], [10, -10, 16], [28, -14, 14], [0, -20, 14]];
+    ctx.fillStyle = OUTLINE; for (const [x, y, rr] of puffs) { const [cx, cy] = P(x, y); ctx.beginPath(); ctx.arc(cx, cy, (rr + 1) * s, 0, Math.PI * 2); ctx.fill(); }
+    ctx.fillStyle = L; for (const [x, y, rr] of puffs) { const [cx, cy] = P(x, y); ctx.beginPath(); ctx.arc(cx, cy, rr * s, 0, Math.PI * 2); ctx.fill(); }
+    // the robe of light, wider at the bottom
+    const robe = [[-22, -40 + b, 44, 20, L], [-18, -60 + b, 36, 22, L], [-15, -82 + b, 30, 24, L],
+      [-34, -82 + b, 14, 22, L], [20, -82 + b, 14, 22, L]];   // big sleeves
+    robe.forEach(p => o(...p)); robe.forEach(p => r(...p));
+    r(-2, -82 + b, 4, 62, G); r(-22, -22 + b, 44, 3, G);                    // gold trim
+    r(-34, -62 + b, 14, 2, G); r(20, -62 + b, 14, 2, G);
+    r(12, -80 + b, 3, 58, Ld); r(-20, -38 + b, 6, 16, Ld);                  // robe shading
+    // the face: a little piece of the night sky
+    o(-14, -110 + b, 28, 30); r(-16, -112 + b, 32, 10, L); r(-18, -104 + b, 6, 22, L); r(12, -104 + b, 6, 22, L);   // hood
+    r(-12, -104 + b, 24, 24, SKY);
+    for (let i = 0; i < 9; i++) r(-11 + Math.floor(hash(i, 3, 1) * 22), -103 + b + Math.floor(hash(i, 4, 1) * 22), 1, 1, (t / 8 + i) % 6 < 3 ? '#ffffff' : '#8a80ff');
+    if (mood === 'evil') {   // serious god eyes
+      r(-9, -96 + b, 7, 2, G); r(2, -96 + b, 7, 2, G); r(-8, -94 + b, 5, 2, '#fff8c0'); r(3, -94 + b, 5, 2, '#fff8c0');
+    } else {
+      r(-8, -97 + b, 5, 5, G); r(3, -97 + b, 5, 5, G); r(-7, -96 + b, 2, 2, '#ffffff'); r(4, -96 + b, 2, 2, '#ffffff');
+    }
+    r(-5, -87 + b, 2, 1, '#ffe680'); r(-3, -86 + b, 6, 1, '#ffe680'); r(3, -87 + b, 2, 1, '#ffe680');   // a starry smile
+    // floating hands (not attached to anything!)
+    const hands = [[-50, -66 + hb], [40, -66 - hb]];
+    for (const [x, y] of hands) { o(x, y, 10, 12); r(x, y, 10, 12, '#ffe8a0'); r(x, y, 10, 2, '#fff8d8'); r(x + 2, y - 4, 2, 4, '#ffe8a0'); r(x + 5, y - 5, 2, 5, '#ffe8a0'); }
+    // the HALO, with tiny planets going round it
+    const [hx, hy] = P(0, -122 + b);
+    ctx.strokeStyle = OUTLINE; ctx.lineWidth = 6 * s; ctx.beginPath(); ctx.ellipse(hx, hy, 24 * s, 6 * s, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = G; ctx.lineWidth = 4 * s; ctx.beginPath(); ctx.ellipse(hx, hy, 24 * s, 6 * s, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = '#fff8c0'; ctx.lineWidth = 1.5 * s; ctx.beginPath(); ctx.ellipse(hx, hy - 1 * s, 23 * s, 5 * s, 0, Math.PI, Math.PI * 2); ctx.stroke();
+    ['#5ab8ff', '#ff8a5a', '#8ae07a'].forEach((c, i) => {
+      const a = t / 40 + i * Math.PI * 2 / 3;
+      ctx.fillStyle = OUTLINE; ctx.beginPath(); ctx.arc(hx + Math.cos(a) * 34 * s, hy + Math.sin(a) * 12 * s, 4 * s, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = c; ctx.beginPath(); ctx.arc(hx + Math.cos(a) * 34 * s, hy + Math.sin(a) * 12 * s, 3 * s, 0, Math.PI * 2); ctx.fill();
+    });
+  }
   if (key === 'jestervillain') {   // VILLAIN ROUTE FINAL BOSS: Wingding Jester, standing inside the GIANT LOCK
     const b = Math.round(Math.sin(t / 14) * 3);
     ctx.save();
@@ -552,6 +603,32 @@ const PATTERNS = {
   },
   encore(b, t, box) {  // swapping REALLY fast!
     PATTERNS.swapper(b, t, box, 50);
+  },
+  // ---- OMNIO, GOD OF EVERYTHING ----
+  starfall(b, t, box) {   // stars rain down at an angle
+    const lean = Math.floor(t / 120) % 2 ? 1 : -1;
+    if (t % 9 === 0) b.spawn({ x: box.l - 30 + Math.random() * (box.w + 60), y: box.t - 8, vx: lean * 0.9, vy: 2 + Math.random() * 0.6, kind: 'star', dmg: 5 });
+  },
+  planets(b, t, box) {    // little planets roll across the box (with their moons!)
+    if (t % 34 === 0) {
+      const left = (t / 34) % 2 === 0, y = box.t + 14 + Math.random() * (box.h - 28), vx = left ? 1.7 : -1.7;
+      b.spawn({ x: left ? box.l - 12 : box.r + 12, y, vx, vy: (Math.random() - 0.5) * 0.6, kind: 'planet', dmg: 6, hue: Math.floor(Math.random() * 4) });
+      b.spawn({ x: left ? box.l - 34 : box.r + 34, y: y + (Math.random() < 0.5 ? -20 : 20), vx, vy: 0, kind: 'moon', dmg: 4, wobble: Math.random() * 6 });
+    }
+  },
+  halo(b, t, box) {       // a golden HALO shrinks around you. Find the GAP!
+    if (t % 55 === 0) {
+      const cx = b.heart.x, cy = b.heart.y, gap = Math.floor(Math.random() * 20);
+      for (let i = 0; i < 20; i++) {
+        if ((i - gap + 20) % 20 < 4) continue;
+        const a = i * Math.PI / 10;
+        b.spawn({ x: cx + Math.cos(a) * 110, y: cy + Math.sin(a) * 110, vx: -Math.cos(a) * 1.25, vy: -Math.sin(a) * 1.25, kind: 'halo', dmg: 6, life: 86 });
+      }
+    }
+  },
+  heavenly(b, t, box) {   // EVERYTHING at once. Well... a lot of things.
+    if (t % 2 === 0) PATTERNS.starfall(b, t / 2, box);
+    PATTERNS.halo(b, t, box);
   },
   icetrap(b, t) {
     if (t === 0) {
@@ -1587,6 +1664,20 @@ class Battle {
         ctx.fillStyle = '#ff8ab0';
         ctx.beginPath(); ctx.arc(x, y + 2, 4, 0, Math.PI * 2); ctx.fill();
         ctx.fillRect(x - 6, y - 5, 3, 3); ctx.fillRect(x - 2, y - 7, 3, 3); ctx.fillRect(x + 3, y - 5, 3, 3);
+      } else if (bl.kind === 'star') {      // OMNIO's falling stars
+        ctx.fillStyle = '#ffe680'; ctx.fillRect(x - 1, y - 6, 3, 13); ctx.fillRect(x - 6, y - 1, 13, 3);
+        ctx.fillRect(x - 3, y - 3, 7, 7); ctx.fillStyle = '#ffffff'; ctx.fillRect(x - 1, y - 1, 3, 3);
+      } else if (bl.kind === 'planet') {    // a little planet with a ring
+        ctx.fillStyle = ['#5ab8ff', '#ff8a5a', '#8ae07a', '#c88aff'][bl.hue || 0];
+        ctx.beginPath(); ctx.arc(x, y, 8, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.fillRect(x - 4, y - 5, 3, 3);
+        ctx.strokeStyle = '#ffe680'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(x, y, 13, 4, -0.3, 0, Math.PI * 2); ctx.stroke();
+      } else if (bl.kind === 'moon') {
+        ctx.fillStyle = '#d8d8e8'; ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#a8a8b8'; ctx.fillRect(x, y - 1, 2, 2);
+      } else if (bl.kind === 'halo') {      // a piece of the golden halo
+        ctx.fillStyle = '#c89a20'; ctx.beginPath(); ctx.arc(x, y, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = bl.age % 10 < 5 ? '#fff4c0' : '#ffe680'; ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fill();
       } else if (bl.kind === 'bubble') {
         ctx.strokeStyle = '#9ad8ff'; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2); ctx.stroke();
