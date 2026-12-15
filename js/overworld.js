@@ -126,6 +126,7 @@ class Overworld {
       if (ch === 'f') this.lights.push({ x: tx * 16 + 8, y: ty * 16 + 8, r: 18, color: 'rgba(120,180,255,0.15)' });
     }));
     for (const o of this.objects) if (o.type === 'painting') this.lights.push({ x: o.x * 16 + 8, y: o.y * 16 + 10, r: 34, color: 'rgba(255,230,170,0.12)' });
+    for (const o of this.objects) if (o.glow) this.lights.push({ x: o.px, y: o.py - 8, r: o.glow, color: 'rgba(255,220,120,0.18)', flicker: true });
     for (const o of this.objects) if (o.type === 'save') this.lights.push({ x: o.px, y: o.py - 12, r: 50, color: 'rgba(255,230,120,0.2)', flicker: true });
     if (this.map.beam) this.lights.push({ x: this.map.beam.x * 16, y: this.map.beam.y * 16 + 8, r: 70, color: 'rgba(255,240,180,0.15)' });
   }
@@ -145,7 +146,7 @@ class Overworld {
     return this.objects.find(o => {
       if (!this.visible(o)) return false;
       if (o.w) return px >= o.x * TILE && px < (o.x + o.w) * TILE && py >= o.y * TILE && py < (o.y + o.h) * TILE;  // big objects like gates
-      return Math.abs(px - o.px) < 8 && py > o.py - 14 && py < o.py + 1;
+      return Math.abs(px - o.px) < (o.hitW || 8) && py > o.py - (o.hitH || 14) && py < o.py + 1;   // hitW/hitH: a bigger body (like Omnio)
     });
   }
   blocked(px, py) {
@@ -300,6 +301,11 @@ class Overworld {
         }
         if (obj.shop) { this.shop = { key: obj.shop, sel: 0, msg: SHOPS[obj.shop].hello }; }
         if (state && state.setsFlag) { this.game.flags[state.setsFlag] = true; this.loadObjects(); }   // (new people can appear)
+        if (obj.heals) this.game.healParty();   // a blessing! (like Omnio in the sky)
+        if (obj.battleIf && F[obj.battleIf.flag]) {   // a battle that only starts if you said YES
+          delete F[obj.battleIf.flag];
+          return this.startBattle(obj.battleIf.enemy, obj.battleIf.doneFlag);
+        }
         if (state && state.goTo) return this.goThrough(state.goTo);   // e.g. walking in a door you just unlocked
         if (state && state.givesItem && (!state.givesItemIf || F[state.givesItemIf]) && !F['gave:' + state.givesItem + talkedKey]) {
           F['gave:' + state.givesItem + talkedKey] = true;

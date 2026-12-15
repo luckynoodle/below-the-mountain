@@ -68,6 +68,36 @@ const Tiles = (() => {
     return false;
   }
 
+  // The look for the sky ABOVE the mountain, where OMNIO lives (theme: 'heaven').
+  //   #  open sky (you can't walk on it)    z  fluffy cloud    q  golden road
+  function drawHeaven(ctx, ch, below, above, X, Y, tx, ty, anim) {
+    const cloud = c => c === 'z' || c === 'q';
+    switch (ch) {
+      case '#': case ' ': {
+        px(ctx, X, Y, 16, 16, ty < 4 ? '#1a1448' : ty < 8 ? '#2a1e66' : '#3a2a7a');   // the sky gets lighter lower down
+        if (hash(tx, ty, 5) > 0.7) px(ctx, X + Math.floor(hash(tx, ty, 6) * 14), Y + Math.floor(hash(tx, ty, 7) * 14), 1, 1, anim ? '#fff8c0' : '#c8c0ff');
+        if (cloud(below)) {   // the fluffy top edge of a cloud
+          for (let i = 0; i < 3; i++) { const r = 4 + Math.floor(hash(tx, ty, 20 + i) * 3); ctx.fillStyle = '#f4f0ff'; ctx.beginPath(); ctx.arc(X + 3 + i * 5, Y + 16, r, Math.PI, 0); ctx.fill(); }
+        }
+        if (cloud(above)) {   // the shadowy underside of a cloud
+          px(ctx, X, Y, 16, 3, '#c8c0f0'); px(ctx, X + 2 + Math.floor(hash(tx, ty, 9) * 8), Y + 3, 5, 2, '#c8c0f0');
+        }
+        return true;
+      }
+      case 'z':   // a soft, fluffy cloud
+        px(ctx, X, Y, 16, 16, '#f4f0ff');
+        for (let i = 0; i < 3; i++) px(ctx, X + Math.floor(hash(tx, ty, i) * 12), Y + Math.floor(hash(tx, ty, i + 9) * 13), 4, 2, i ? '#e4dcfa' : '#ffffff');
+        return true;
+      case 'q':   // the golden road
+        px(ctx, X, Y, 16, 16, '#f0c040');
+        px(ctx, X, Y, 16, 1, '#ffe890'); px(ctx, X, Y + 8, 16, 1, '#c89a20');
+        px(ctx, X + (ty % 2 ? 5 : 11), Y, 1, 8, '#c89a20'); px(ctx, X + (ty % 2 ? 11 : 5), Y + 8, 1, 8, '#c89a20');
+        if (hash(tx, ty, 3) > 0.7) px(ctx, X + 3, Y + 3, 2, 2, anim ? '#ffffff' : '#fff4c0');   // a sparkle
+        return true;
+    }
+    return false;
+  }
+
   // The watery look for Glimmerfalls (theme: 'falls').
   function drawFalls(ctx, ch, below, X, Y, tx, ty, anim) {
     switch (ch) {
@@ -109,6 +139,7 @@ const Tiles = (() => {
     const ch = (t[ty] || '')[tx] || ' ';
     const below = (t[ty + 1] || '')[tx] || ' ';
     const X = tx * 16, Y = ty * 16;
+    if (map.theme === 'heaven' && drawHeaven(ctx, ch, below, (t[ty - 1] || '')[tx] || ' ', X, Y, tx, ty, anim)) return;
     if (map.theme === 'falls' && drawFalls(ctx, ch, below, X, Y, tx, ty, anim)) return;
     if (map.theme === 'snow' && drawSnow(ctx, map, ch, below, (t[ty - 1] || '')[tx] || ' ', X, Y, tx, ty, anim)) return;
     const hot = map.theme === 'scorch';

@@ -5,6 +5,21 @@ Claude adds to this file every time the game changes.
 
 ---
 
+## 15 Dec 2026
+
+### Added
+- **The Sky Above (a secret god room!).** At the very start, in the **Hollow Landing**, there's a glowing **golden feather** in the dark top-left corner. Hold it up to the light and the party floats up out of the mountain to a room made of clouds, with a golden road and a starry sky. Hop off the bottom of the cloud to float back down.
+- **Omnio, God of Literally Everything.** A giant god at the top of the golden road, with a robe of light, a face made of night sky, floating hands and a golden halo with little planets going round it. Omnio made the leaf pile you landed on.
+- **The Test of the Gods (optional battle).** Say YES to Omnio to fight. It's a test, so you can't be knocked out, and it ends after 6 turns. 1500 HP, ATK 8.
+  - New attacks: **starfall** (stars rain down), **planets** (planets and moons roll across), **halo** (a golden ring shrinks around you, find the gap!) and **heavenly** (stars and halo together). Omnio also uses the blue soul and lightning.
+  - ACTs: Wave (anyone), Pray (Annet), Compliment (Le Spam), Juggle (Jester), Bow (Kaard).
+  - Reward: a **Cloud Pancake** (heals 99) and 100 G. Flag: `godDone`.
+  - Say NO and Omnio heals the party anyway. Talking to Omnio always heals you.
+- A save crystal and a golden chest (Golden Leaf) on the side clouds.
+- **Page 9** in Mama Noodle's Secret Book tells you where the feather is.
+- New tiles `z` (cloud) and `q` (golden road) for the new `heaven` theme in `tiles.js`.
+- New things objects can do (in `overworld.js`): `battleIf` (a fight that only starts if you said YES), `heals`, `glow` (a little light) and `hitW`/`hitH` (a bigger body to bump into).
+
 ## 28 Nov 2026 (evening)
 
 ### Added

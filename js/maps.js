@@ -9,6 +9,7 @@
 //    D  door               L  lantern          g  iron gate
 //    b  hot basalt floor   v  lava             x  steam vent
 //    s  castle stone       c  red carpet       p  paper
+//    z  fluffy cloud       q  golden road      (in the sky: theme 'heaven')
 //    (a space is empty darkness)
 //
 //  TALKING
@@ -54,6 +55,7 @@ const SPEAKERS = {
   'Channel Zero': { color: '#c0c0d0', voice: 120 },
   'Titan Voice':  { color: '#ff5a5a', voice: 60 },   // (so his old lines still sound right after he changes his name)
   'Le Grand Spam': { color: '#ffffff', voice: 240 },
+  'Omnio':        { color: '#ffe680', voice: 95 },    // a LITERAL god
 };
 
 const MAPS = {
@@ -114,6 +116,30 @@ const MAPS = {
               ['Wingding Kaard', 'I am NOT sad. My face is just... blue. It is ALWAYS blue.'],
             ],
           }, flags: { 'Yes': 'kaardJoined' } },
+        ]},
+      // SECRET: a GOLDEN FEATHER in the dark top-left corner. Hold it up and you float up to OMNIO, the god in the sky!
+      { type: 'npc', sprite: 'goldfeather', x: 4, y: 2, glow: 40,
+        teleport: { ifFlag: 'floatUp', to: 'heaven', toX: 10, toY: 15, dir: 'up', color: '#fff' },
+        talk: [
+          'Something is glinting in the dark corner...',
+          'It\'s a GOLDEN FEATHER. It feels warm, like it has been lying in the sun. But there is no sun down here.',
+          ['Wingding Jester', 'Ooh! A shiny feather! Shiny things are ALWAYS secret things! Hee hee!'],
+          { text: 'Hold the feather up towards the light from the pit?', choices: {
+            'Yes': [
+              'You hold the golden feather up high...',
+              'It starts to GLOW. Brighter and brighter. Your feet leave the ground!',
+              ['Le Spam', 'PARTNER! WE ARE FLOATING! THIS WAS NOT IN MY CONTRACT!'],
+              ['Annet', 'Up, up and AWAY, darlings!'],
+            ],
+            'No': ['You leave the feather where it is. It twinkles at you, a little bit sadly.'],
+          }, flags: { 'Yes': 'floatUp' } },
+        ],
+        talkAgain: [
+          'The golden feather is still glowing softly.',
+          { text: 'Hold it up and float to the sky again?', choices: {
+            'Yes': ['The feather glows... and up you go!'],
+            'No': ['Maybe later.'],
+          }, flags: { 'Yes': 'floatUp' } },
         ]},
       { type: 'npc', sprite: 'cooler', x: 18, y: 7, hideIf: 'coolerDone', battle: 'freshener',
         talk: [['Freshener Cold', 'Well HEY there! Let me show you how things work down here!']] },
@@ -2409,6 +2435,103 @@ const MAPS = {
     ],
     tileText: {},
   },
+  // ----------------------------------------------------------
+  // THE SKY ABOVE THE MOUNTAIN: hold up the golden feather in the Hollow Landing and you float up here.
+  // At the top of the golden road lives OMNIO, a LITERAL GOD. Say YES to take the TEST OF THE GODS!
+  heaven: {
+    name: 'The Sky Above',
+    theme: 'heaven',
+    starry: true,
+    darkness: 0,
+    tiles: [
+      '#####################',
+      '#####################',
+      '#####################',
+      '#####################',
+      '#######zzzzzzz#######',
+      '######zzzzqzzzz######',
+      '#####zzzzzqzzzzz#####',
+      '#####zzzzzqzzzzz#####',
+      '######zzzzqzzzz######',
+      '#######zzzqzzz#######',
+      '##zzz####zqz####zzz##',
+      '#zzzzz###zqz###zzzzz#',
+      '#zzzzzzzzzqzzzzzzzzz#',
+      '#zzzzz###zqz###zzzzz#',
+      '##zzz####zqz####zzz##',
+      '#########zqz#########',
+      '#########zqz#########',
+      '#########zzz#########',
+    ],
+    exits: [
+      { x: 9, y: 17, w: 3, h: 1, to: 'landing', toX: 10, toY: 5, dir: 'down', lines: ['You hop off the edge of the cloud and float gently back down into the Hollow Landing. Floof.'] },
+    ],
+    objects: [
+      // OMNIO, GOD OF LITERALLY EVERYTHING
+      { type: 'npc', sprite: 'omnio', x: 10, y: 6, scale: 3, hitW: 26, hitH: 40, glow: 90, heals: true,
+        battleIf: { flag: 'godTest', enemy: 'omnio', doneFlag: 'godDone' },
+        states: [
+          { if: 'godDone', talk: [
+            ['Omnio', 'My FAVOURITE mortals! Come and float with me any time you like.'],
+            ['Omnio', 'Psst. Don\'t tell anyone, but I still think about that juggling. And that TV jingle.'],
+            ['Wingding Jester', 'Hee hee! We\'re a god\'s favourites! That HAS to be worth extra points!'],
+            'Omnio\'s warm light fills everyone up. (HP fully restored!)',
+          ]},
+          { if: 'metOmnio', talk: [
+            ['Omnio', 'You came BACK! Nobody ever comes back! Have you thought about it?'],
+            { who: 'Omnio', text: 'Will you take the TEST OF THE GODS?', choices: {
+              'Yes': [['Omnio', 'WONDERFUL! Stretch your little souls! Here... we... GO!']],
+              'No': [['Omnio', 'That\'s fine! Totally fine. I will just float here. For another ten thousand years.'], 'Omnio\'s warm light fills everyone up anyway. (HP fully restored!)'],
+            }, flags: { 'Yes': 'godTest' } },
+          ]},
+          { setsFlag: 'metOmnio', talk: [
+            'At the top of the golden road floats someone ENORMOUS.',
+            'Their robe is made of light. Their face is a little piece of the night sky, full of twinkling stars.',
+            'A golden halo spins over their head, with tiny planets going round it.',
+            ['Omnio', '...'],
+            ['Omnio', 'OH! VISITORS! Nobody EVER visits!'],
+            ['Omnio', 'Ahem. *cough cough* I mean... BEHOLD, MORTALS!'],
+            ['Omnio', 'I AM OMNIO! GOD OF THE SKY, THE MOUNTAIN, THE CAVES, THE MUSHROOMS, AND LITERALLY EVERYTHING ELSE!'],
+            ['Annet', 'Darling... are you saying you\'re a GOD?'],
+            ['Omnio', 'A LITERAL god. Not a "wow, you\'re a legend" god. Not a "this sandwich is godly" god. An ACTUAL one.'],
+            ['Le Spam', 'PARTNER! A REAL GOD! A ONCE-IN-A-LIFETIME CUSTOMER! Sir! Madam! Your Holiness! Would you like an EXTENDED WARRANTY on the UNIVERSE?!'],
+            ['Omnio', '...How much is it?'],
+            ['Le Spam', 'For YOU? Only three easy payments of [[ETERNITY]]!'],
+            ['Omnio', 'Hmm. Tempting. I will think about it for a thousand years.'],
+            ['Wingding Jester', 'Hee hee! Hey, Mister God! Did YOU make the one holding the keys?'],
+            ['Omnio', '...The player? No. Nobody made them. They\'re making THIS. That\'s the best kind of magic there is.'],
+            ['Omnio', 'I DID make that leaf pile you landed on, though. You\'re welcome.'],
+            ['Annet', 'THAT was you?! Ten out of ten, darling! Very crunchy!'],
+            ['Omnio', 'Now! Anyone brave enough to float all the way up here may take... the TEST OF THE GODS!'],
+            ['Omnio', 'Don\'t worry. Gods don\'t do knock-outs. If you fall over, I\'ll just pick you back up.'],
+            { who: 'Omnio', text: 'Will you take the TEST OF THE GODS?', choices: {
+              'Yes': [['Omnio', 'WONDERFUL! I have been practising my attacks for TEN THOUSAND YEARS!'], ['Wingding Jester', '...TEN THOUSAND?!']],
+              'No': [['Omnio', 'Oh. That\'s fine. Totally fine. I will just... float here.'], ['Omnio', 'Here, have a little blessing anyway.'], 'A warm golden light fills the whole party. (HP fully restored!)'],
+            }, flags: { 'Yes': 'godTest' } },
+          ]},
+        ]},
+      // the left cloud: a save crystal (even gods save their game)
+      { type: 'save', x: 2, y: 12 },
+      { type: 'sign', x: 3, y: 10, talk: ['A sign made of cloud: "THE SKY ABOVE THE MOUNTAIN. Population: 1 (a god). Please wipe your feet."'] },
+      // the right cloud: a present
+      { type: 'npc', sprite: 'chest', x: 18, y: 12, givesItem: 'goldenleaf', talk: ['A little golden chest, sitting on a cloud. A note says "FOR VISITORS. (There have been none.)"', '(You got a Golden Leaf!)'], talkAgain: ['The golden chest is empty. Omnio has drawn a smiley face inside it.'] },
+    ],
+    triggers: [],
+    enterEvent: {
+      flag: 'heavenSeen',
+      lines: [
+        'Up... up... UP... out through the hole in the mountain, past the clouds, past the birds...',
+        'You land softly on a big, fluffy cloud. Up here, the sky is FULL of stars.',
+        'A golden road leads up to... someone. Someone very, very big.',
+        ['Annet', 'Darlings... I think we\'re ABOVE the mountain.'],
+        ['Wingding Jester', 'Hee hee! We went UP! I thought up was GONE!'],
+      ],
+    },
+    tileText: {
+      'z': ['A fluffy cloud. It is surprisingly bouncy.'],
+      'q': ['The golden road. It is so shiny you can see your face in it.'],
+    },
+  },
   // THE LONG STAIRCASE: the stairs in the corner of Klucky's secret stage room. They go UP... and UP...
   longstairs: {
     name: 'The Long Staircase',
@@ -2493,6 +2616,7 @@ const MAPS = {
           '~ PAGE 6 ~ Inside the LITTLE CASTLE, look behind the curtain in the corner. The keypad code is TVUPGRADE. Something in there makes TVs shine.',
           '~ PAGE 7 ~ In the LAB, the red tube is a long way down. The Old Lab is at the bottom. Check the top-left corner for a carousel with jester-hat seats.',
           "~ PAGE 8 ~ Behind the POWER CORE, a ladder goes to the Pipe Maze. UP, UP, UP, UP, LEFT, LEFT, RIGHT finds me! LEFT first: an old turtle. RIGHT first: a workshop.",
+          '~ PAGE 9 ~ At the very START, in the Hollow Landing, look in the dark top-left corner. A golden feather! Hold it up to the light and... well. Look UP.',
           "~ LAST PAGE ~ That's every secret I found in twenty years, sweetheart. If you find one I missed... write it in here for me. Love, Mum. xx",
         ]},
         { setsFlag: 'secretBook', talk: [
@@ -2510,6 +2634,7 @@ const MAPS = {
           '~ PAGE 6 ~ Inside the LITTLE CASTLE, look behind the curtain in the corner. The keypad code is TVUPGRADE. Something in there makes TVs shine.',
           '~ PAGE 7 ~ In the LAB, the red tube is a long way down. The Old Lab is at the bottom. Check the top-left corner for a carousel with jester-hat seats.',
           "~ PAGE 8 ~ Behind the POWER CORE, a ladder goes to the Pipe Maze. UP, UP, UP, UP, LEFT, LEFT, RIGHT finds me! LEFT first: an old turtle. RIGHT first: a workshop.",
+          '~ PAGE 9 ~ At the very START, in the Hollow Landing, look in the dark top-left corner. A golden feather! Hold it up to the light and... well. Look UP.',
           "~ LAST PAGE ~ That's every secret I found in twenty years, sweetheart. If you find one I missed... write it in here for me. Love, Mum. xx",
           ['Le Spam', 'A STRATEGY GUIDE! WRITTEN BY A MUM! THE MOST POWERFUL KIND!'],
           ['Annet', 'Thank you, Mum. I\'ll keep it right next to my heart, darling. Well. Next to my screen.'],

@@ -11,7 +11,8 @@
 //
 //  ATTACK PATTERNS you can use:  'drops', 'pellets', 'icecubes',
 //    'bubbles', 'fountain', 'icetrap', 'toast', 'embers', 'barrage',
-//    'static', 'deals', 'chaos', 'combo', 'crumbs', 'baguettes'
+//    'static', 'deals', 'chaos', 'combo', 'crumbs', 'baguettes',
+//    'starfall', 'planets', 'halo', 'heavenly'   (Omnio's god powers!)
 // ============================================================
 
 const ENEMIES = {
@@ -596,6 +597,61 @@ const ENEMIES = {
 
   // ---- WINGDING JESTER: the VILLAIN ROUTE FINAL BOSS. He waits inside the GIANT LOCK. ----
   // He DODGES every 2nd attack (dodgeEvery: 2)!
+  // OMNIO, GOD OF EVERYTHING: the secret god in the sky above the mountain.
+  // It's a TEST, not a real fight: you can't get knocked out, and after 6 turns it ends.
+  // (Or SPARE them by being nice. Or try to beat 1500 HP. Good luck!)
+  omnio: {
+    gold: 100,
+    name: 'Omnio',
+    sprite: 'omnio',
+    hp: 1500,
+    attack: 8,
+    defense: 8,
+    training: true,   // gods don't do knock-outs
+    endAfter: 6,
+    intro: 'OMNIO, GOD OF LITERALLY EVERYTHING, rolls up their starry sleeves! The TEST OF THE GODS begins!',
+    flavor: ['Omnio\'s halo is spinning very fast. They seem excited.', 'Little planets go round and round Omnio\'s head.', 'Omnio is floating about 2 centimetres higher than usual. Showing off.', 'Smells like clouds and warm toast.', 'Omnio hums a song that hasn\'t been invented yet.'],
+    hurtLines: ['OW! ...I mean, a mortal blow! How DARING!', 'Ha! That tickled my COSMOS!', 'Ooh, nobody has hit me since the dinosaurs!'],
+    acts: [
+      { name: 'Check', text: 'OMNIO - ATK 8 DEF 8. A LITERAL god. Made the sky, the mountain, and your leaf pile. Very lonely up here.' },
+      { name: 'Wave', mercy: 10, text: ['You give Omnio a friendly little wave.', ['Omnio', 'They WAVED at me! Nobody waves at gods! *waves back with BOTH floating hands*']] },
+      { name: 'Pray', by: 'annet', mercy: 20, text: ['Annet puts her hands together and does her very best prayer.', 'Halfway through, it turns into a TV jingle.', ['Omnio', '...Ooh. Catchy. I\'m going to hum that for a million years.']] },
+      { name: 'Compliment', by: 'lespam', mercy: 20, text: ['Le Spam: "WHAT A HALO! IS THAT REAL GOLD?! IS IT FOR SALE?! I\'LL GIVE YOU [[TWO]] PAPER CLIPS!"', ['Omnio', 'Two?! That\'s... actually very generous. I\'m flattered.']] },
+      { name: 'Juggle', by: 'jester', mercy: 20, text: ['The Jester borrows three of Omnio\'s little planets and JUGGLES them!', ['Omnio', 'CAREFUL! Somebody LIVES on the blue one! ...Ha! Again! AGAIN!']] },
+      { name: 'Bow', by: 'kaard', mercy: 25, text: ['Wingding Kaard does the tallest, most stylish bow in history.', ['Omnio', 'Now THAT is a bow fit for a god. Ten out of ten. Hair, nine out of ten.']] },
+    ],
+    turns: [
+      { say: ['LET THERE BE... STARS!'], pattern: 'starfall', time: 280 },
+      { say: ['Mind the PLANETS! They are VERY heavy. And very small.'], pattern: 'planets', time: 300 },
+      { say: ['My HALO! Find the gap, little soul!'], pattern: 'halo', time: 300, mood: 'evil' },
+      { say: ['Even gods know the BLUE SOUL trick! Block, block, BLOCK!'], pattern: 'blueblock', blue: true, time: 380 },
+      { say: ['THUNDER! ...Sorry. Was that too loud?'], pattern: 'sparks', time: 260 },
+      { say: ['And now... EVERYTHING! The HEAVENLY FINALE!'], pattern: 'heavenly', time: 360, mood: 'evil' },
+    ],
+    endLines: [
+      ['Omnio', 'STOP! STOP STOP STOP! Okay! That\'s the whole test!'],
+      ['Omnio', 'You dodged STARS. You dodged PLANETS. You dodged my actual HALO. I am... SO impressed!'],
+      ['Wingding Jester', 'Hee hee! We passed a test from a GOD! Put it on the fridge!'],
+    ],
+    reward_stopped: { flag: 'godDone', item: 'cloudpancake', lines: [
+      ['Omnio', 'You PASSED the Test of the Gods! Nobody has passed it in ten thousand years!'],
+      ['Omnio', '...Mostly because nobody has TAKEN it in ten thousand years. But still!'],
+      ['Omnio', 'Here. A reward. I made it myself, just now, out of a cloud.'],
+      '(You got a Cloud Pancake!)',
+    ]},
+    reward_spared: { flag: 'godDone', item: 'cloudpancake', lines: [
+      ['Omnio', '...You were so NICE to me. Nobody is nice to gods. They just ask for stuff.'],
+      ['Omnio', 'You didn\'t even ask for anything! Okay, now I HAVE to give you something.'],
+      'Omnio pulls a fluffy pancake out of a cloud.',
+      '(You got a Cloud Pancake!)',
+    ]},
+    reward_defeated: { flag: 'godDone', item: 'cloudpancake', lines: [
+      ['Omnio', '...You BEAT a god. You literally beat a LITERAL god.'],
+      ['Omnio', 'That is the coolest thing I have ever seen, and I have seen a star being born.'],
+      '(You got a Cloud Pancake!)',
+    ]},
+  },
+
   jestervillain: {
     gold: 0,
     name: 'Wingding Jester',
@@ -884,6 +940,7 @@ const ITEMS = {
   spamsandwich: { name: 'Le Spam Sandwich', heal: 45, text: 'Comes with a free sales pitch.' },
   coralcake: { name: 'Coral Cake', heal: 60, text: 'Pink, sparkly and a little bit salty. Made with love.' },
   secretsundae: { name: 'Secret Sundae', heal: 99, text: 'Ice cream that tastes like a secret.' },
+  cloudpancake: { name: 'Cloud Pancake', heal: 99, text: 'Made by a god, out of a cloud. It tastes like a sunny day.' },
   stardust:     { name: 'Star Dust',     heal: 999, text: 'Glittering dust from the Star Heroes Room. Heals EVERYTHING.' },
 };
 

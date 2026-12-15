@@ -829,6 +829,29 @@ const Sprites = (() => {
       P(10, 8, 4, 4, f ? '#ff4a5a' : '#c81a3a'); P(11, 12, 2, 7, f ? '#ff4a5a' : '#c81a3a');   // a red glowing keyhole
       P(18, 20, 4, 3, '#e8b02a'); P(19, 18, 2, 2, '#a8b0c0'); P(2, 22, 5, 1, '#a8b0c0');     // the broken padlock + chain on the floor
     },
+    goldfeather(ctx, f) {   // a GOLDEN FEATHER lying on the floor. It glows a little.
+      const P = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); };
+      shape(ctx, [[6, 22, 3, 3, '#c89a20'], [8, 19, 4, 4, '#f0c040'], [11, 16, 4, 5, '#f0c040'], [14, 14, 4, 4, '#ffd23f'], [17, 13, 2, 2, '#ffe680']]);
+      P(8, 23, 9, 1, '#c89a20'); P(9, 21, 1, 1, '#c89a20'); P(12, 18, 1, 1, '#c89a20'); P(15, 15, 1, 1, '#c89a20');   // the stem down the middle
+      P(9, 19, 2, 1, '#fff4c0'); P(12, 16, 2, 1, '#fff4c0');
+      if (f) { P(18, 9, 1, 3, '#ffffff'); P(17, 10, 3, 1, '#ffffff'); P(5, 17, 1, 1, '#fff4c0'); }   // twinkle!
+    },
+    omnio(ctx, f) {   // OMNIO, GOD OF EVERYTHING: a robe of light, a starry face, a golden halo and floating hands
+      const P = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); };
+      const b = f ? 1 : 0;
+      shape(ctx, [[5, 23, 14, 4, '#f4f0ff'],                                    // a little cloud
+                  [7, 14 + b, 10, 10, '#f4f0ff'], [8, 11 + b, 8, 4, '#f4f0ff'],    // robe of light
+                  [8, 4 + b, 8, 8, '#f4f0ff'],                                    // hood
+                  [1, 13 - b, 3, 3, '#ffe8a0'], [20, 13 + b, 3, 3, '#ffe8a0']]); // floating hands
+      P(9, 5 + b, 6, 6, '#1a1448');                                               // the face: night sky
+      P(10, 7 + b, 1, 1, '#ffd23f'); P(13, 7 + b, 1, 1, '#ffd23f');               // glowing gold eyes
+      P(14, 5 + b, 1, 1, f ? '#ffffff' : '#8a80ff'); P(9, 10 + b, 1, 1, f ? '#8a80ff' : '#ffffff');   // tiny stars
+      P(11, 9 + b, 2, 1, '#ffe680');                                              // a starry smile
+      P(11, 12 + b, 2, 12, '#ffd23f'); P(7, 22 + b, 10, 1, '#ffd23f');            // gold trim
+      P(15, 14 + b, 1, 9, '#c8c0f0');
+      P(7, 1 + b, 10, 1, '#ffd23f'); P(6, 2 + b, 1, 1, '#ffd23f'); P(17, 2 + b, 1, 1, '#ffd23f'); P(7, 3 + b, 10, 1, '#c89a20');   // HALO
+      P(f ? 5 : 18, f ? 1 : 3, 1, 1, '#5ab8ff'); P(f ? 18 : 5, f ? 2 : 1, 1, 1, '#ff8a5a');   // tiny planets going round
+    },
     giantlock(ctx, f) {   // a GIANT padlock with a glowing red keyhole
       const P = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); };
       shape(ctx, [[6, 2, 3, 12, '#8a92a8'], [15, 2, 3, 12, '#8a92a8'], [6, 1, 12, 3, '#8a92a8'], [3, 12, 18, 14, '#c8a030']]);
